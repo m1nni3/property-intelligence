@@ -6,12 +6,12 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
-    "head_sampling_rate": 1,
+    "head_sampling_rate": 0.1,
     "logs": {
       "enabled": true,
-      "head_sampling_rate": 1,
-      "persist": true,
-      "invocation_logs": true
+      "head_sampling_rate": 0.1,
+      "persist": false,
+      "invocation_logs": false
     }
   },
   "assets": {
@@ -31,24 +31,18 @@
       "id": "rate-limit-kv-id-placeholder"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "property-intelligence-files"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "property-intelligence-db",
       "database_id": "4ea83d84-1ae6-4549-88d2-bde1e1c5af4d",
       "migrations_dir": "migrations"
-    },
-    {
-      "binding": "FINANCE_DB",
-      "database_name": "property-intelligence-finance",
-      "database_id": "7356aabe-ffe5-4e33-9ced-4ccd70ce07f4",
-      "migrations_dir": "migrations"
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "FILES",
-      "bucket_name": "property-intelligence-files"
     }
   ],
   "env": {

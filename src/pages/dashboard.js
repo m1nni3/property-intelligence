@@ -1,7 +1,4 @@
-import { renderSidebar } from "../components/sidebar.js";
 import { get } from "../api.js";
-
-document.getElementById("sidebar").innerHTML = renderSidebar("index");
 
 const kpis = [
   { id: "kpi-properties", label: "Properties", sub: "Total portfolio", icon: "fa-solid fa-building", gradient: "bg-plum-plate" },
@@ -14,20 +11,6 @@ const kpis = [
   { id: "kpi-syncs", label: "Sync Runs", sub: "Total syncs", icon: "fa-solid fa-arrows-rotate", gradient: "bg-love-kiss" },
 ];
 
-document.getElementById("kpi-grid").innerHTML = kpis.map((k, i) => `
-  <div class="widget-card ${k.gradient} animate-fade-in" style="animation-delay:${i * 0.05}s">
-    <div class="widget-content-wrapper">
-      <div class="widget-content-left">
-        <div class="widget-heading"><i class="${k.icon} mr-1.5"></i>${k.label}</div>
-        <div class="widget-subheading">${k.sub}</div>
-      </div>
-      <div class="widget-content-right">
-        <div class="widget-numbers" id="${k.id}">—</div>
-      </div>
-    </div>
-  </div>
-`).join("");
-
 function escape(str) {
   const d = document.createElement("div");
   d.textContent = str ?? "";
@@ -37,6 +20,24 @@ function escape(str) {
 function setKpi(id, value) {
   const el = document.getElementById(id);
   if (el) el.textContent = value;
+}
+
+export function init() {
+  document.getElementById("kpi-grid").innerHTML = kpis.map((k, i) => `
+    <div class="widget-card ${k.gradient} animate-fade-in" style="animation-delay:${i * 0.05}s">
+      <div class="widget-content-wrapper">
+        <div class="widget-content-left">
+          <div class="widget-heading"><i class="${k.icon} mr-1.5"></i>${k.label}</div>
+          <div class="widget-subheading">${k.sub}</div>
+        </div>
+        <div class="widget-content-right">
+          <div class="widget-numbers" id="${k.id}">—</div>
+        </div>
+      </div>
+    </div>
+  `).join("");
+
+  loadKPIs();
 }
 
 async function loadKPIs() {

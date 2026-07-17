@@ -20,7 +20,7 @@ export async function handleApiRequest(request: Request, env: Env): Promise<Resp
     let user: User;
     try {
       user = await verifyJWT(token, secret);
-    } catch (e) {
+    } catch {
       return error("Invalid token", 401);
     }
 
@@ -271,7 +271,7 @@ async function createEntity(entity: string, request: Request, env: Env, user: Us
       return error("Payload too large", 413);
     }
 
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
     const validated = validateColumns(entity, body);
 
     const id = uuid();
@@ -305,7 +305,7 @@ async function createEntity(entity: string, request: Request, env: Env, user: Us
 
 async function updateEntity(entity: string, id: string, request: Request, env: Env, user: User): Promise<Response> {
   try {
-    const body = await request.json();
+    const body = (await request.json()) as Record<string, unknown>;
     const validated = validateColumns(entity, body);
     const table = getTable(entity);
     const validColumns = ENTITY_VALID_COLUMNS[entity] || [];

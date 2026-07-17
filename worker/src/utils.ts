@@ -42,7 +42,7 @@ export function options(): Response {
   return withStandardHeaders(new Response(null, { status: 204 }));
 }
 
-export function addCorsHeaders(response: Response): Response {
+export function addCorsHeaders(response: Response, _request?: Request): Response {
   const headers = new Headers(response.headers);
 
   headers.set("Access-Control-Allow-Origin", "*");

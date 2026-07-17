@@ -2,9 +2,10 @@
 -- Adds all missing tables from the property management schema reference
 
 -- Add columns to existing properties
+-- NOTE: updated_at is already added in 0001_core_domain.sql, so it is omitted here
+-- to keep this migration idempotent.
 ALTER TABLE properties ADD COLUMN scheme_name TEXT;
 ALTER TABLE properties ADD COLUMN unit_count INTEGER DEFAULT 0;
-ALTER TABLE properties ADD COLUMN updated_at TEXT DEFAULT (datetime('now'));
 
 -- Add role column to contacts
 ALTER TABLE contacts ADD COLUMN role TEXT;

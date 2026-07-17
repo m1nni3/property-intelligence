@@ -29,6 +29,7 @@ export default [
     rules: {
       ...tsPlugin.configs.recommended.rules,
       "no-console": ["warn", { allow: ["warn", "error"] }],
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
     },
   },
   {

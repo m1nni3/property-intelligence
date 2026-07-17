@@ -1,9 +1,6 @@
-import { renderSidebar } from "../components/sidebar.js";
 import { get, post, patch, del } from "../api.js";
 import { toast } from "../components/toast.js";
 import { openModal, closeModal, createModal } from "../components/modal.js";
-
-document.getElementById("sidebar").innerHTML = renderSidebar("properties");
 
 let properties = [];
 
@@ -13,13 +10,18 @@ function escape(str) {
   return d.innerHTML;
 }
 
+export function init() {
+  document.getElementById("btn-add").onclick = () => showForm(null);
+  load();
+}
+
 function renderTable() {
   const tbody = document.getElementById("props-body");
   tbody.innerHTML = properties.map((p) => `
     <tr>
       <td>
         <div class="avatar-cell">
-          <div class="avatar">${escape(p.name.charAt(0).toUpperCase())}</div>
+          <div class="avatar">${escape((p.name?.[0] || "?").toUpperCase())}</div>
           <div class="avatar-info"><div class="avatar-name">${escape(p.name)}</div><div class="avatar-desc">${escape(p.address?.split(",")[0] || p.address || "No address")}</div></div>
         </div>
       </td>
@@ -101,12 +103,10 @@ function editProperty(id) {
 
 async function load() {
   try {
-    properties = await get("/properties");
+    const res = await get("/properties");
+    properties = res.data || res;
     renderTable();
   } catch (e) {
     toast(e.message, "error");
   }
 }
-
-document.getElementById("btn-add").onclick = () => showForm(null);
-load();

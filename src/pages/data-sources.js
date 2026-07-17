@@ -1,12 +1,15 @@
-import { renderSidebar } from "../components/sidebar.js";
 import { get, post, patch, del } from "../api.js";
 import { toast } from "../components/toast.js";
 import { openModal, closeModal, createModal } from "../components/modal.js";
 
-document.getElementById("sidebar").innerHTML = renderSidebar("data-sources");
 let sources = [], runs = [];
 
 function e(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+
+export function init() {
+  document.getElementById("btn-add").onclick = () => showForm(null);
+  load();
+}
 
 function render() {
   document.getElementById("src-body").innerHTML = sources.map((s) => `
@@ -86,9 +89,6 @@ function showForm(src) {
 
 async function loadRuns() { runs = await get("/sync-runs"); renderRuns(); }
 async function load() {
-  try { sources = await get("/data-sources"); render(); loadRuns(); }
+  try { const res = await get("/data-sources"); sources = res.data || res; render(); loadRuns(); }
   catch (e) { toast(e.message, "error"); }
 }
-
-document.getElementById("btn-add").onclick = () => showForm(null);
-load();

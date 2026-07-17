@@ -12,7 +12,6 @@ export interface User {
 
 export interface Env {
   DB: D1Database;
-  FINANCE_DB: D1Database;
   FILES: R2Bucket;
   PROPERTY_KV: KVNamespace;
   RATE_LIMIT_KV: KVNamespace;

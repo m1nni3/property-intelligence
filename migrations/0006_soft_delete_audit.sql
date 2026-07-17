@@ -32,7 +32,9 @@ CREATE INDEX idx_petty_cash_income_deleted_at ON petty_cash_income(deleted_at);
 CREATE INDEX idx_work_orders_deleted_at ON work_orders(deleted_at);
 
 -- Audit log table for all modifications
-CREATE TABLE audit_log (
+-- NOTE: audit_log is already created in 0001_core_domain.sql. Use IF NOT EXISTS
+-- so this migration is idempotent and does not fail when re-applied.
+CREATE TABLE IF NOT EXISTS audit_log (
   id TEXT PRIMARY KEY,
   entity_type TEXT NOT NULL,
   entity_id TEXT NOT NULL,

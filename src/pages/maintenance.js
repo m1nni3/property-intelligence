@@ -1,12 +1,15 @@
-import { renderSidebar } from "../components/sidebar.js";
 import { get, post, patch, del } from "../api.js";
 import { toast } from "../components/toast.js";
 import { openModal, closeModal, createModal } from "../components/modal.js";
 
-document.getElementById("sidebar").innerHTML = renderSidebar("maintenance");
 let items = [], properties = [];
 
 function e(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+
+export function init() {
+  document.getElementById("btn-add").onclick = () => showForm(null);
+  load();
+}
 
 function priorityBadge(p) {
   if (p === "emergency") return "badge-danger";
@@ -77,9 +80,11 @@ function showForm(item) {
 }
 
 async function load() {
-  try { [items, properties] = await Promise.all([get("/maintenance"), get("/properties")]); render(); }
+  try {
+    const [maintRes, propRes] = await Promise.all([get("/maintenance"), get("/properties")]);
+    items = maintRes.data || maintRes;
+    properties = propRes.data || propRes;
+    render();
+  }
   catch (e) { toast(e.message, "error"); }
 }
-
-document.getElementById("btn-add").onclick = () => showForm(null);
-load();

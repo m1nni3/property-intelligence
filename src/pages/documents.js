@@ -1,12 +1,16 @@
-import { renderSidebar } from "../components/sidebar.js";
 import { get, post, del } from "../api.js";
 import { toast } from "../components/toast.js";
 import { openModal, createModal } from "../components/modal.js";
 
-document.getElementById("sidebar").innerHTML = renderSidebar("documents");
 let docs = [], statements = [];
 
 function e(s) { const d = document.createElement("div"); d.textContent = s ?? ""; return d.innerHTML; }
+
+export function init() {
+  const form = document.getElementById("upload-form");
+  if (form) form.onsubmit = onUpload;
+  load();
+}
 
 function render() {
   document.getElementById("doc-body").innerHTML = docs.map((d) => `
@@ -50,7 +54,7 @@ function viewDoc(doc) {
   }
 }
 
-document.getElementById("upload-form").onsubmit = async (e) => {
+async function onUpload(e) {
   e.preventDefault();
   const fd = new FormData();
   const file = document.getElementById("file-input").files[0];
@@ -63,13 +67,13 @@ document.getElementById("upload-form").onsubmit = async (e) => {
     toast("Uploaded & processing", "success");
     load();
   } catch (err) { toast(err.message, "error"); }
-};
+}
 
 async function load() {
   try {
-    [docs, statements] = await Promise.all([get("/documents"), get("/statements")]);
+    const [docsRes, stmtRes] = await Promise.all([get("/documents"), get("/statements")]);
+    docs = docsRes.data || docsRes;
+    statements = stmtRes.data || stmtRes;
     render(); renderStatements();
   } catch (e) { toast(e.message, "error"); }
 }
-
-load();
